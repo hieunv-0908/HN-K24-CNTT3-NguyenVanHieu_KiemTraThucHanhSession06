@@ -22,7 +22,7 @@ public class StudentController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Student> getStudentsById(Long id) {
+    public ResponseEntity<Student> getStudentsById(@PathVariable Long id) {
         Student student = studentRepository.findById(id).orElse(null);
         if(student == null){
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
